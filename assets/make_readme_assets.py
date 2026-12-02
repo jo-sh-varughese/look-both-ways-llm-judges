@@ -1,15 +1,17 @@
 """
-make_readme_assets.py -- the README's light/dark SVG panels.
+make_readme_assets.py -- the README's manuscript-style SVG panels.
 
 Typeset in STIX Two Text (SIL OFL), subset per panel and embedded as woff2,
-so the panels render identically on GitHub in either theme.  Numbers are
-read from results/tmlr_pilot.json (run analyze_tmlr.py first).
+so the panels render identically on GitHub in either theme.  Every number is
+read from the paper's generated macros (papers/shared/tables/lbwnum.tex) and
+results files, so the README cannot drift from the manuscripts.
 
     pip install fonttools brotli matplotlib   # fonts are fetched on first run
-    python assets/make_readme_assets.py   # writes one self-contained SVG per panel
+    python code/make_paper_tables.py          # refresh the macros first
+    python assets/make_readme_assets.py       # writes one self-contained SVG per panel
 """
 from __future__ import annotations
-import base64, io, json, urllib.request
+import base64, io, json, re, urllib.request
 from pathlib import Path
 from fontTools.ttLib import TTFont
 from fontTools import subset
@@ -21,12 +23,8 @@ FONTS = OUT / "fonts"
 GF = "https://github.com/google/fonts/raw/main/ofl/stixtwotext/"
 W = 1000
 
-THEMES = {
-    "light": dict(ink="#23224A", acc="#7A3D12", mut="#66648C", rule="#CBC9DD",
-                  blue="#2F5D9E", fill="#F3F2F8", paper="#FBFAF6"),
-    "dark": dict(ink="#E7E6F6", acc="#D9975E", mut="#A3A1C6", rule="#4A4870",
-                 blue="#8FB0E8", fill="#2A2944", paper="#1B1A33"),
-}
+THEME = dict(ink="#23224A", acc="#7A3D12", mut="#66648C", rule="#CBC9DD",
+             blue="#2F5D9E", fill="#F3F2F8", paper="#FBFAF6", warm="#C8692A")
 
 
 # ------------------------------------------------------------------ fonts
@@ -50,13 +48,17 @@ def fonts():
 
 FONT_PATHS = fonts()
 _TT = {k: TTFont(p) for k, p in FONT_PATHS.items()}
+_MK = re.compile(r"([_^])\{([^}]*)\}")
+
+
+def plain(s):
+    return _MK.sub(lambda m: m.group(2), s)
 
 
 def width(text, cls, size):
     f = _TT[cls]
     cmap, hmtx, upm = f.getBestCmap(), f["hmtx"], f["head"].unitsPerEm
-    text = plain(text)
-    return sum(hmtx[cmap.get(ord(ch), cmap[ord("?")])][0] for ch in text) * size / upm
+    return sum(hmtx[cmap.get(ord(ch), cmap[ord("?")])][0] for ch in plain(text)) * size / upm
 
 
 def wrap(text, cls, size, maxw):
@@ -75,24 +77,14 @@ def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-import re as _re
-_MK = _re.compile(r"([_^])\{([^}]*)\}")
-
-
-def plain(s):
-    """Text with sub/superscript markup removed (for measuring and subsetting)."""
-    return _MK.sub(lambda m: m.group(2), s)
-
-
 def spans(s, size):
-    """Render _{x} / ^{x} markup as tspans with a baseline shift."""
     out, pos, small = [], 0, round(size * 0.68, 1)
     for m in _MK.finditer(s):
         if m.start() > pos:
             out.append(f"<tspan>{esc(s[pos:m.start()])}</tspan>")
         dy = size * (0.28 if m.group(1) == "_" else -0.38)
         out.append(f'<tspan dy="{dy:.1f}" font-size="{small}">{esc(m.group(2))}</tspan>'
-                   f'<tspan dy="{-dy:.1f}"> </tspan>')
+                   f'<tspan dy="{-dy:.1f}"> </tspan>')
         pos = m.end()
     out.append(f"<tspan>{esc(s[pos:])}</tspan>")
     return "".join(out)
@@ -103,7 +95,7 @@ class Panel:
         self.h, self.title, self.items, self.used = h, title, [], {k: set() for k in _TT}
 
     def text(self, x, y, s, cls="r", size=16, col="ink", anchor="start", extra=""):
-        self.used[cls].update(plain(s) + " ")
+        self.used[cls].update(plain(s) + " ")
         self.items.append(("t", x, y, s, cls, size, col, anchor, extra))
 
     def raw(self, svg):
@@ -115,13 +107,23 @@ class Panel:
     def rect(self, x, y, w, h, col="fill", stroke=None, rx=0):
         self.items.append(("rect", x, y, w, h, col, stroke, rx))
 
-    def para(self, x, y, s, maxw, cls="r", size=17, lh=27, col="ink"):
-        for i, ln in enumerate(wrap(s, cls, size, maxw)):
-            self.text(x, y + i * lh, ln, cls, size, col)
-        return y + len(wrap(s, cls, size, maxw)) * lh
+    def arrow(self, x1, y1, x2, y2, col="mut", w=1.6):
+        self.line(x1, y1, x2, y2, col, w)
+        import math
+        a = math.atan2(y2 - y1, x2 - x1)
+        p1 = (x2 - 9 * math.cos(a - 0.45), y2 - 9 * math.sin(a - 0.45))
+        p2 = (x2 - 9 * math.cos(a + 0.45), y2 - 9 * math.sin(a + 0.45))
+        self.raw(f'<polygon points="{x2:.1f},{y2:.1f} {p1[0]:.1f},{p1[1]:.1f} {p2[0]:.1f},{p2[1]:.1f}" '
+                 f'fill="{{{col}}}"/>')
 
-    def render(self, theme):
-        c = THEMES[theme]
+    def para(self, x, y, s, maxw, cls="r", size=17, lh=27, col="ink"):
+        lines = wrap(s, cls, size, maxw)
+        for i, ln in enumerate(lines):
+            self.text(x, y + i * lh, ln, cls, size, col)
+        return y + len(lines) * lh
+
+    def render(self):
+        c = THEME
         css = []
         for k, chars in self.used.items():
             if not chars:
@@ -155,13 +157,11 @@ class Panel:
                            f'fill="{c[col]}" text-anchor="{anchor}" {extra} xml:space="preserve">{spans(s, size)}</text>')
             elif it[0] == "l":
                 _, x1, y1, x2, y2, col, w = it
-                out.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" '
-                           f'stroke="{c[col]}" stroke-width="{w}"/>')
+                out.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{c[col]}" stroke-width="{w}"/>')
             elif it[0] == "rect":
                 _, x, y, w, h, col, stroke, rx = it
                 st = f' stroke="{c[stroke]}" stroke-width="1"' if stroke else ""
-                out.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" '
-                           f'fill="{c[col]}"{st}/>')
+                out.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{c[col]}"{st}/>')
             else:
                 s = it[1]
                 for k, v in c.items():
@@ -171,9 +171,7 @@ class Panel:
         return "\n".join(out)
 
     def save(self, name):
-        # One self-contained panel on its own paper background: readable on
-        # both GitHub themes, so no theme detection is needed.
-        (OUT / f"{name}.svg").write_text(self.render("light"), encoding="utf-8")
+        (OUT / f"{name}.svg").write_text(self.render(), encoding="utf-8")
 
 
 def head(p, label, right, y=34):
@@ -182,99 +180,127 @@ def head(p, label, right, y=34):
     p.text(994, y, right, "i", 14.5, "mut", "end")
 
 
+# ------------------------------------------------------------ numbers
+def macros():
+    tex = (ROOT / "papers/shared/tables/lbwnum.tex").read_text(encoding="utf-8")
+    out = {}
+    for name, val in re.findall(r"\\newcommand\{\\(\w+)\}\{(.*)\}\s*$", tex, flags=re.M):
+        v = re.sub(r"^\\ensuremath\{(.*)\}$", r"\1", val)
+        v = v.replace("\\times10^{", "×10^{").replace("p<", "p < ").replace("p=", "p = ")
+        out[name] = v.replace("-", "−")
+    return out
+
+
+M = macros()
+V3 = json.loads((ROOT / "results/v3.json").read_text())
+RS = json.loads((ROOT / "results/restate.json").read_text())
+JUDGES = [("llama", "Llama-3.1-8B", "Ll", "unsloth/Meta-Llama-3.1-8B-Instruct"),
+          ("qwen", "Qwen2.5-7B", "Qw", "Qwen/Qwen2.5-7B-Instruct"),
+          ("mistral", "Mistral-7B", "Mi", "mistralai/Mistral-7B-Instruct-v0.3")]
+
+
+def m(k):
+    return M[k]
+
+
 # ----------------------------------------------------------------- panels
-R = json.loads((ROOT / "results/tmlr_pilot.json").read_text())
-PV = R["paraphrase_V"]
-POOL = PV["Pooled"]["half"]
-
-
 def plate():
-    p = Panel(470, "Do LLM-Judge Biases Compose? A label-free, scale-aware test for "
-                   "position-length interaction. Johan S. Varughese.")
-    head(p, "PLATE  ·  LLM-AS-A-JUDGE EVALUATION", "Manuscript prepared for TMLR, 2026")
-    p.text(6, 104, "Do LLM-Judge Biases Compose?", "r", 50, "ink")
-    p.text(6, 146, "A Label-Free, Scale-Aware Test for Position–Length Interaction",
-           "i", 25, "mut")
-    p.text(6, 186, "Johan S. Varughese", "b", 17, "ink")
-    p.line(6, 214, 994, 214)
-    # the 2x2 swap design with pooled cell rates (half coding)
-    rates = {(1, 0): 0.936, (0, 0): 0.937, (1, 1): 0.977, (0, 1): 0.931}
-    x0, y0, cw, ch = 352, 272, 112, 60
-    p.text(6, 250, "The swap design", "bi", 16, "acc")
-    p.para(6, 276, "Each stimulus is judged in all four cells. Shown: pooled rate of "
-           "choosing the target, 7 judges, ties scored ½.", 186, "i", 15, 21, "mut")
-    p.text(x0 + cw / 2, y0 - 12, "target in slot A", "i", 14, "mut", "middle")
-    p.text(x0 + cw * 1.5 + 8, y0 - 12, "target in slot B", "i", 14, "mut", "middle")
-    for j, v in enumerate((0, 1)):
-        yy = y0 + j * (ch + 8)
-        p.text(x0 - 12, yy + ch / 2 + 5, ("lengths matched", "target lengthened")[j],
-               "i", 14, "mut", "end")
-        for i, pp in enumerate((1, 0)):
-            xx = x0 + i * (cw + 8)
-            p.rect(xx, yy, cw, ch, "fill", "rule", 3)
-            p.text(xx + cw / 2, yy + ch / 2 + 11, f"{rates[(pp, v)]:.3f}", "r", 27,
-                   "acc" if (pp, v) == (1, 1) else "ink", "middle")
-    # equation
-    ex = 640
-    p.text(ex, 270, "Position effect when lengths match", "i", 15, "mut")
-    p.text(ex, 298, "0.936 − 0.937 = −0.001", "r", 22, "ink")
-    p.text(ex, 334, "Position effect when the target is longer", "i", 15, "mut")
-    p.text(ex, 362, "0.977 − 0.931 = +0.046", "r", 22, "ink")
-    p.line(ex, 380, 994, 380)
-    p.text(ex, 412, "î_{PV} = " + f"+{POOL['i']:.3f}", "r", 24, "acc")
-    p.text(ex + 170, 412, f"95% CI [{POOL['ci'][0]:.3f}, {POOL['ci'][1]:.3f}]", "i", 17, "mut")
-    p.text(ex, 444, "No labels, no model of the judge.", "i", 15, "mut")
+    p = Panel(560, "Look Both Ways: Measuring and Removing Pair-Specific Position Bias in "
+                   "LLM Judges. Johan S. Varughese.")
+    head(p, "PLATE  ·  LLM-AS-A-JUDGE EVALUATION", "Code and data release, 2026")
+    p.text(6, 102, "Look Both Ways", "r", 56, "ink")
+    p.text(6, 144, "Measuring and Removing Pair-Specific Position Bias in LLM Judges", "i", 25, "mut")
+    p.text(6, 184, "Johan S. Varughese", "b", 17, "ink")
+    p.text(6 + width("Johan S. Varughese", "b", 17) + 14, 184,
+           "Mar Baselios College of Engineering and Technology, Thiruvananthapuram", "i", 16, "mut")
+    p.line(6, 210, 994, 210)
+    # --- the projection diagram
+    p.text(6, 246, "The method in one picture", "bi", 16, "acc")
+    bx, bw, bh = 6, 200, 46
+    p.rect(bx, 266, bw, bh, "fill", "rule", 4)
+    p.text(bx + bw / 2, 288, "judge reads (x, y)", "i", 15, "mut", "middle")
+    p.text(bx + bw / 2, 306, "p_{xy}", "r", 17, "ink", "middle")
+    p.rect(bx, 330, bw, bh, "fill", "rule", 4)
+    p.text(bx + bw / 2, 352, "judge reads (y, x), mirrored", "i", 15, "mut", "middle")
+    p.text(bx + bw / 2, 370, "p̄_{yx}", "r", 17, "ink", "middle")
+    p.arrow(bx + bw + 4, 289, 262, 316)
+    p.arrow(bx + bw + 4, 353, 262, 330)
+    p.rect(266, 298, 220, 52, "paper", "acc", 4)
+    p.text(376, 322, "q = ½ (p_{xy} + p̄_{yx})", "r", 19, "acc", "middle")
+    p.text(376, 342, "nearest position-free judge", "i", 13.5, "mut", "middle")
+    p.arrow(376, 352, 376, 398)
+    p.rect(266, 402, 220, 52, "fill", "rule", 4)
+    p.text(376, 425, "student: same judge + LoRA", "i", 15, "mut", "middle")
+    p.text(376, 444, "one call, position-free", "r", 16, "ink", "middle")
+    p.para(6, 412, "No labels. The target is a theorem, not a heuristic (Prop. 4).", 236, "i", 14.5, 20, "mut")
+    # --- headline numbers
+    x = 540
+    p.line(x - 22, 232, x - 22, 540)
+    rows = [(f"−{m('hdKredMi')}%", "per-pair position effect of Mistral-7B on 1,000 held-out pairs; "
+             f"−{m('hdKredLl')}% Llama-3.1-8B, −{m('hdKredQw')}% Qwen2.5-7B."),
+            (f"{m('huDaccOneMi')} pts", "agreement with expert human votes from one call "
+             f"({m('huDaccPOneMi')}), statistically indistinguishable from judging both orders."),
+            ("½ cost", "of two-order judging, the standard remedy, at matched agreement with "
+             "human experts for all three judges.")]
+    y = 262
+    for big, txt in rows:
+        p.text(x, y, big, "r", 38, "acc", extra='letter-spacing="-0.5"')
+        p.para(x + 172, y - 20, txt, 994 - x - 172, "r", 15.5, 21)
+        y += 96
+    p.text(x, 540, "Every number above is generated from the released results.", "i", 14, "mut")
     p.save("plate")
 
 
 def highlights():
-    p = Panel(470, "Highlights of the paper.")
+    p = Panel(436, "Highlights of the paper.")
     head(p, "HIGHLIGHTS", "What the evidence in the paper shows")
     cells = [
-        ("½ · i_{PV}", "the exact error any single-offset position correction leaves on "
-         "the verbose-versus-terse contrast, for every judge and every link.", "Prop. 1"),
-        ("+4.7 pts", f"pooled position×length interaction across seven judges, 95% CI "
-         f"[{100 * POOL['ci'][0]:.1f}, {100 * POOL['ci'][1]:.1f}], using no human labels.",
-         "Table 3"),
-        ("−0.1 → +4.6", "position bias in win-rate points when lengths match, then "
-         "when the target is lengthened.", "§6"),
-        ("10 pts", "inflation of one judge's interaction from counting a tie as a "
-         "vote for slot B. The identity is exact.", "Prop. 3"),
-        ("12", "distinct stimuli behind the pilot's 20 pairs. All inference "
-         "clusters on them, which removes every per-judge detection.", "App. A"),
-        ("0 labels", "needed by SSIT. The quality gap of each stimulus cancels "
-         "inside its own four swap cells.", "Prop. 2"),
+        (f"{m('sbNtotPos')} of {m('sbNjudges')}",
+         "open judges whose position bias grows with the total length of the pair, "
+         "measured with exact verdict probabilities in SwapBench.", "code/composition_analysis.py"),
+        ("¼ E Var(κ | W)", "lower bound on the error of any correction applied to a fixed "
+         "judge's single-order output. Calibration cannot reach the pair-specific effect.",
+         "Proposition 2 below"),
+        ("2 · JS", "distance from a judge to its nearest position-free version. The "
+         "order average is that unique projection, and LBW learns it.", "Proposition 4 below"),
+        (f"+{m('hdDaccOneMi').lstrip('+')} pts",
+         f"accuracy of Mistral-7B from one LBW call ({m('hdDaccPOneMi')}); "
+         f"{m('hdGapMi')}% of the gain that a second, swapped call would bring.", "Tables 2–3 below"),
+        (f"{m('sbKabsMi')} → {m('lbKabsMi')}",
+         "mean per-pair position effect of Mistral-7B on SwapBench, whose responses "
+         "and filler never appear in training.", "Figure 4 below"),
+        (f"{m('ahN')}", "two-order verdicts of seven frontier judges on Arena-Hard, "
+         "analysed with a discordant-pair conditional logit.", "code/ah_analysis.py"),
     ]
     colw = (988 - 2 * 36) / 3
     for n, (big, txt, ref) in enumerate(cells):
         r, cidx = divmod(n, 3)
         x = 6 + cidx * (colw + 36)
-        y = 92 + r * 200
-        p.text(x, y, big, "r", 44, "acc", extra='letter-spacing="-0.5"')
+        y = 92 + r * 206
+        p.text(x, y, big, "r", 40, "acc", extra='letter-spacing="-0.5"')
         yy = p.para(x, y + 32, txt, colw - 8, "r", 16, 22)
         p.text(x, yy + 4, ref, "i", 13.5, "mut")
         if cidx:
-            p.line(x - 18, y - 40, x - 18, y + 112)
+            p.line(x - 18, y - 40, x - 18, y + 118)
     p.save("highlights")
 
 
 def abstract():
-    txt = ("Pipelines that use large language models as pairwise judges remove "
-           "position bias and length bias in separate steps, assuming the two add. "
-           "I show that this assumption matters, can be tested without human labels, "
-           "and is easy to test wrongly. On the win-rate scale, any correction that "
-           "applies one position offset across length conditions misstates the "
-           "verbose-versus-terse contrast by exactly half the position×length "
-           "interaction; swap-averaging and stratified correction are exact. The "
-           "Swap-Symmetry Interaction Test estimates that interaction from the four "
-           "swap cells of each stimulus as a difference of means. Two artefacts can "
-           "manufacture what it measures: coding a tie as a vote for slot B, which "
-           "breaks swap symmetry, and link curvature near the ceiling. Corrected for "
-           "both, seven judges from six families show no individually significant "
-           "interaction, but a pooled one survives: +4.7 win-rate points, with "
-           "position bias absent at matched length and present only when the target "
-           "is longer.")
-    p = Panel(400, "Abstract.")
+    txt = ("Pairwise LLM judges rank models on leaderboards and label preference data for "
+           "alignment, yet their verdicts depend on which response is shown first. Position bias "
+           "is commonly treated as a constant of the judge. This paper shows that it is a property "
+           "of the judged pair, and that the distinction decides which remedies can work. A swap "
+           "decomposition splits any judge's expected verdict uniquely into an antisymmetric "
+           "content preference and a symmetric position effect whose pair-specific component no "
+           "correction of a fixed judge's single-order output can remove. SwapBench measures it: "
+           f"across {m('sbNjudges')} open judges, position bias grows with the total length of the "
+           f"pair in {m('sbNtotPos')}. Look Both Ways removes it without labels: the order-averaged "
+           "verdict is the unique nearest position-free judge, and LBW trains the judge to compute "
+           "it from one presentation. On 1,000 held-out pairs LBW cuts the per-pair position effect "
+           f"of Llama-3.1-8B, Qwen2.5-7B and Mistral-7B by {m('hdKredLl')}%, {m('hdKredQw')}% and "
+           f"{m('hdKredMi')}%, beats output calibration, and agrees with expert human votes as "
+           "often as judging both orders, at half the cost.")
+    p = Panel(470, "Abstract.")
     lines = wrap("Abstract. " + txt, "r", 19, 680)
     y = 26
     for i, ln in enumerate(lines):
@@ -284,50 +310,46 @@ def abstract():
         else:
             p.text(6, y, ln, "r", 19, "ink")
         y += 30
-    notes = [(116, "Proposition 1. Exact because it concerns cell means only; the "
-                   "log-odds version fails by non-collapsibility."),
-             (266, "The tie artefact appeared in this project's own first analysis "
-                   "and is corrected here."),
-             (356, "95% CI [1.6, 7.8]; sign-flip p = 0.012 over 12 distinct stimuli.")]
+    notes = [(116, f"Theorem 1 and Prop. 2. The identities are checked on every judge to "
+                   f"{m('sbIdErr')}."),
+             (266, f"Restatement padding, which preserves content, confirms a genuine length "
+                   f"effect in {m('sbNrestatePos')} of {m('sbNrestate')} judges."),
+             (416, f"{m('huN')} MT-Bench pairs with expert votes; three training seeds; "
+                   "an unseen judging prompt.")]
     for (yy, s), k in zip(notes, "123"):
         p.text(712, yy - 5, k, "r", 9.3, "acc")
         p.para(722, yy, s, 270, "i", 15, 21, "mut")
-    p.h = max(y, 380) + 10
+    p.h = max(y, 450) + 10
     p.save("abstract")
 
 
 def theory():
-    p = Panel(560, "Four results.")
-    head(p, "§3–§5  ·  FOUR RESULTS", "Stated on the scale that pipelines report")
+    p = Panel(620, "Five results.")
+    head(p, "§3 AND §5  ·  FIVE RESULTS", "Stated for any judge, any verdict scale")
     rows = [
-        ("Proposition 1", "Additive corrections",
-         "e(1) − e(0) = ½ i_{PV}",
-         "Subtracting one position offset c from a single-order win rate leaves error "
-         "e(v) = ½Δ(v) − c. Whatever c is, the verbose-versus-terse contrast is off by "
-         "exactly half the interaction. Swap-averaging and length-stratified "
-         "correction are exact."),
-        ("Proposition 2", "Design-based identification",
-         "E[d̂_{k}] = i_{k}",
-         "Judging stimulus k in all four (slot, length) cells makes its "
-         "difference-in-differences unbiased for its interaction. The stimulus's "
-         "unknown quality gap enters every cell and cancels."),
-        ("Proposition 3", "Tie coding",
-         "î^{slot} = î^{strict} + t_{00} − t_{01}",
-         "Counting a tie as a vote for slot B is not swap-equivariant. It adds the "
-         "fall in tie rate under lengthening to the estimate, and it makes a "
-         "position-invariant judge look biased toward slot B."),
-        ("Proposition 4", "Curvature",
-         "i^{0} ≈ 2β_{P} E[σ′(δ+β_{V}) − σ′(δ)]",
-         "An additive log-odds judge still shows win-rate interaction near the "
-         "ceiling, but only through a position main effect. We estimate this "
-         "baseline per judge and test the excess against it."),
+        ("Theorem 1", "Swap decomposition", "ρ(x,y) = θ(x,y) + ½ κ(x,y)",
+         "Any judge's expected slot-A score splits uniquely into an antisymmetric content "
+         "preference θ and a symmetric position effect κ; on the log-odds scale, into Δ and a "
+         "latent primacy α."),
+        ("Proposition 1", "Tie coding", "c(tie) = ½",
+         "The only coding that measures position bias without error for every judge. Counting "
+         "a tie for slot B shifts κ by the tie rate and can reverse the sign of the measured bias."),
+        ("Proposition 2", "Limit of post-hoc correction", "E(f(W) − θ)^{2} ≥ ¼ E Var(κ | W)",
+         "Any function f of a fixed judge's single-order output W misses the pair-specific "
+         "part of the position effect. Removing it requires changing the judge."),
+        ("Proposition 3", "Padding identity", "α_{11} − α_{00} = pad_{A} − pad_{B}",
+         "Length-dependent position bias equals the gap between the judge's responses to "
+         f"added length in the two slots; exact to {m('sbIdErr')} on every judge."),
+        ("Proposition 4", "Nearest position-free judge", "q = ½(p_{xy} + p̄_{yx}),  min D = 2 JS",
+         "Among judges that commute with the swap, the order average is the unique KL "
+         "projection of the judge. Look Both Ways learns it, so it changes only what order affects."),
     ]
     y = 78
     for lab, name, eq, txt in rows:
         p.text(6, y, lab, "bi", 16, "acc")
         p.text(6, y + 22, name, "i", 15, "mut")
         p.text(200, y, eq, "r", 19, "ink")
-        yy = p.para(470, y, txt, 524, "r", 15.5, 21)
+        yy = p.para(500, y, txt, 494, "r", 15.5, 21)
         y = max(yy, y + 50) + 22
         p.line(6, y - 26, 994, y - 26)
     p.h = y - 10
@@ -335,51 +357,169 @@ def theory():
 
 
 def table():
-    names = [("gpt-oss-20b", "gpt-oss-20b"), ("gpt-oss-120b", "gpt-oss-120b"),
-             ("gemma-3-27b", "gemma"), ("groq-qwen", "qwen3-27b"),
-             ("groq-allam", "allam-2-7b"), ("mistral-small", "mistral-small"),
-             ("cohere-command-r", "command-r"), ("Pooled", "Pooled, 7 judges")]
-    p = Panel(470, "Table: per-judge interaction under slot-coded and swap-equivariant ties.")
-    head(p, "TABLE 3  ·  SEVEN JUDGES, SIX FAMILIES",
-         "Paraphrase manipulation, 12 distinct stimuli")
-    cols = [(6, "Judge", "start"), (300, "ties", "end"), (420, "slot-coded î_{PV}", "end"),
-            (640, "ties scored ½: î_{PV}  [95% CI]", "end"), (740, "p", "end"),
-            (860, "curvature i^{0}", "end"), (994, "log-odds β̂_{PV}", "end")]
+    p = Panel(600, "Table: held-out accuracy, agreement, position effect and expert agreement.")
+    head(p, "TABLES 2–3  ·  THREE JUDGES, THREE FAMILIES",
+         "1,000 held-out pairs; 899 MT-Bench pairs with expert votes")
+    cols = [(6, "Judge", "start"), (150, "Method", "start"), (390, "Cost", "end"),
+            (570, "Accuracy  [95% CI]", "end"), (690, "Agreement", "end"),
+            (800, "|κ|", "end"), (994, "Experts", "end")]
     for x, h, a in cols:
         p.text(x, 72, h, "i", 14.5, "mut", a)
     p.line(6, 84, 994, 84)
-    y = 112
-    for key, lab in names:
-        o = PV[key]
-        h, s = o["half"], o["legacy"]
-        sc = h.get("scale")
-        pooled = key == "Pooled"
-        if pooled:
-            p.line(6, y - 20, 994, y - 20)
-            y += 6
-        col = "acc" if pooled else "ink"
-        vals = [lab, f"{o['tie_rate']:.2f}", f"{s['i']:+.3f}",
-                (f"{h['i']:+.3f}  [{h['ci'][0]:+.2f}, {h['ci'][1]:+.2f}]"
-                 if h["sd"] else "0  (always picks target)"),
-                f"{h['p']:.3f}" if h["sd"] else "—",
-                f"{sc['curv_baseline']:+.3f}" if sc else "—",
-                f"{sc['bPV']:+.2f}" if sc else "—"]
-        vals = [vals[0]] + [v.replace("-", "−") for v in vals[1:]]
-        for (x, _, a), v in zip(cols, vals):
-            p.text(x, y, v, "r", 16, col if x > 6 else ("acc" if pooled else "ink"), a)
-        y += 32
-    p.line(6, y - 18, 994, y - 18, "ink", 1.2)
-    y = p.para(6, y + 8, "Slot coding inflates every judge that ties. Once ties are scored "
-               "½ and inference clusters on stimuli, no judge is individually significant; "
-               "the pooled interaction excludes zero (sign-flip p = 0.012) and clears its "
-               "curvature baseline (p = 0.009).", 988, "i", 15, 21, "mut")
+    y = 110
+    meth = [("base_single", "Single order", "1×"), ("base_isotonic", "+ isotonic calibration", "1×"),
+            ("lbw_single", "Look Both Ways", "1×"), ("base_two_order", "Two orders (reference)", "2×")]
+    for key, lab, k, _ in JUDGES:
+        h, u = V3["heldout"][key], V3["human"][key]
+        for j, (mk, ml, cost) in enumerate(meth):
+            v = h[mk]
+            lbw = mk == "lbw_single"
+            col = "acc" if lbw else "ink"
+            kab = h["kappa_abs_base"] if mk == "base_single" else (h["kappa_abs_lbw"] if lbw else None)
+            hum = u.get(mk, {}).get("acc")
+            vals = [lab if j == 0 else "", ml, cost,
+                    f"{100 * v['acc']:.1f}  [{100 * v['acc_ci'][0]:.1f}, {100 * v['acc_ci'][1]:.1f}]",
+                    "—" if mk == "base_two_order" else f"{100 * v['agree']:.1f}",
+                    f"{kab:.3f}" if kab is not None else "—",
+                    f"{100 * hum:.1f}" if hum is not None else "—"]
+            for (x, _, a), s in zip(cols, vals):
+                p.text(x, y, s, "b" if (lbw and x == 150) else "r", 16,
+                       "ink" if x == 6 else col, a)
+            y += 27
+        y += 8
+        p.line(6, y - 22, 994, y - 22)
+    p.line(6, y - 22, 994, y - 22, "ink", 1.2)
+    y = p.para(6, y + 4, "Agreement is with the base judge's own two-order verdict; Experts is "
+               "agreement with the strict majority of MT-Bench expert votes. One LBW call matches "
+               "the expert agreement of two-order judging for every judge; on Mistral-7B, whose "
+               "verdict reverses with order on most pairs, it adds "
+               f"{m('hdDaccOneMi').lstrip('+')} accuracy points and {m('huDaccOneMi').lstrip('+')} "
+               "expert-agreement points over a single call.", 988, "i", 15, 21, "mut")
     p.h = y + 6
     p.save("table")
 
 
+def _mpl():
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib import font_manager
+    for k in ("r", "i"):
+        font_manager.fontManager.addfont(str(FONT_PATHS[k]))
+    fam = TTFont(FONT_PATHS["r"])["name"].getDebugName(1)
+    plt.rcParams.update({"font.family": fam, "font.size": 13, "svg.fonttype": "path"})
+    return plt
+
+
+def _embed(fig, plt, name, title, label, right, caption):
+    buf = io.StringIO()
+    fig.savefig(buf, format="svg", transparent=True)
+    plt.close(fig)
+    body = buf.getvalue()
+    body = body[body.index("<svg"):]
+    inner = re.sub(r"^<svg[^>]*>", "", body).rsplit("</svg>", 1)[0]
+    inner = re.sub(r"<metadata>.*?</metadata>", "", inner, flags=re.S)
+    vb = re.search(r'viewBox="([^"]+)"', body).group(1).split()
+    sc = 988 / float(vb[2])
+    fh = float(vb[3]) * sc
+    p = Panel(int(fh + 120), title)
+    head(p, label, right)
+    p.raw(f'<g transform="translate(6,46) scale({sc:.4f})">{inner}</g>')
+    y = p.para(6, fh + 70, caption, 988, "i", 15, 21, "mut")
+    p.h = int(y + 4)
+    p.save(name)
+
+
+def _style(ax, c):
+    ax.tick_params(colors=c["mut"], length=0)
+    ax.xaxis.grid(True, color=c["rule"], lw=0.7)
+    ax.set_axisbelow(True)
+    for s in ax.spines.values():
+        s.set_visible(False)
+
+
+def figure():
+    plt = _mpl()
+    c = THEME
+    fig, axes = plt.subplots(1, 3, figsize=(11, 3.6), sharey=True)
+    fig.patch.set_alpha(0)
+    ys = list(range(len(JUDGES)))[::-1]
+    for (key, lab, k, full), y in zip(JUDGES, ys):
+        h, u = V3["heldout"][key], V3["human"][key]
+        pairs = [(axes[0], h["kappa_abs_base"], h["kappa_abs_lbw"], None),
+                 (axes[1], 100 * u["base_single"]["acc"], 100 * u["lbw_single"]["acc"],
+                  100 * u["base_two_order"]["acc"]),
+                 (axes[2], RS[full]["restate"]["kappa_TOT"][0], RS["LBW-" + full]["restate"]["kappa_TOT"][0], None)]
+        for ax, b, l, ref in pairs:
+            ax.plot([b, l], [y, y], color=c["rule"], lw=3, solid_capstyle="round", zorder=1)
+            ax.plot(b, y, "s", ms=8, color=c["warm"], zorder=3)
+            ax.plot(l, y, "o", ms=8.5, color=c["blue"], zorder=4)
+            if ref is not None:
+                ax.plot(ref, y, "D", ms=7.5, mfc="none", mec=c["ink"], mew=1.4, zorder=2)
+    axes[0].set_yticks(ys)
+    axes[0].set_yticklabels([j[1] for j in JUDGES], color=c["ink"])
+    titles = ["per-pair position effect |κ|", "agreement with experts (%)",
+              "length-dependent position bias (TOT)"]
+    for ax, t in zip(axes, titles):
+        _style(ax, c)
+        ax.patch.set_alpha(0)
+        ax.set_xlabel(t, color=c["mut"])
+        ax.xaxis.set_major_locator(plt.MaxNLocator(4))
+        ax.set_ylim(-0.6, len(JUDGES) - 0.4)
+    axes[2].axvline(0, color=c["mut"], lw=0.9)
+    hdl = [plt.Line2D([], [], color=c["warm"], marker="s", lw=0, ms=8, label="base judge, one call"),
+           plt.Line2D([], [], color=c["blue"], marker="o", lw=0, ms=8.5, label="Look Both Ways, one call"),
+           plt.Line2D([], [], color=c["ink"], marker="D", mfc="none", lw=0, ms=7.5,
+                      label="base judge, both orders (2×)")]
+    lg = fig.legend(handles=hdl, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.55, 1.04))
+    for t in lg.get_texts():
+        t.set_color(c["ink"])
+    fig.tight_layout(rect=(0, 0, 1, 0.92))
+    _embed(fig, plt, "figure", "Figure 1. Look Both Ways at a glance.", "FIGURE 1",
+           "Look Both Ways at a glance",
+           "Figure 1. For each judge, the base judge's single call (squares) against the LBW student "
+           "(circles). Left: mean per-pair position effect on 1,000 held-out pairs. Centre: agreement "
+           "with MT-Bench expert majorities; diamonds mark two-order judging at twice the cost. Right: "
+           "the total-length component of position bias under restatement padding, never seen in "
+           "training.")
+
+
+def swapbench():
+    plt = _mpl()
+    c = THEME
+    rows = [("Mistral-7B", "Mi"), ("Phi-3.5-mini", "Ph"), ("Qwen2.5-0.5B", "Qh"), ("Qwen2.5-7B", "Qw"),
+            ("Qwen2.5-1.5B", "Qo"), ("Gemma-2-9B", "Gm"), ("Llama-3.1-8B", "Ll")]
+    fig, ax = plt.subplots(figsize=(11, 3.9))
+    fig.patch.set_alpha(0)
+    ax.patch.set_alpha(0)
+    ys = list(range(len(rows)))[::-1]
+    for (lab, k), y in zip(rows, ys):
+        b = float(m(f"sbKabs{k}").replace("−", "-"))
+        ax.barh(y, b, height=0.56, color=c["fill"], edgecolor=c["rule"])
+        ax.text(b + 0.012, y, f"{b:.2f}", va="center", color=c["mut"], fontsize=12)
+        if f"lbKabs{k}" in M:
+            l = float(m(f"lbKabs{k}").replace("−", "-"))
+            ax.annotate("", xy=(l, y), xytext=(b - 0.01, y),
+                        arrowprops=dict(arrowstyle="-|>", color=c["blue"], lw=1.8))
+            ax.plot(l, y, "o", ms=9, color=c["blue"], zorder=4)
+            ax.text(l, y - 0.42, f"LBW −{m(f'lbKabsRed{k}')}%", ha="left", va="center",
+                    color=c["blue"], fontsize=11.5)
+    ax.set_yticks(ys)
+    ax.set_yticklabels([r[0] for r in rows], color=c["ink"])
+    ax.set_xlim(0, 1.0)
+    _style(ax, c)
+    ax.set_xlabel("mean per-pair position effect |κ| on SwapBench (filler padding)", color=c["mut"])
+    fig.tight_layout()
+    _embed(fig, plt, "swapbench", "Figure 4. SwapBench position profiles of seven open judges.",
+           "FIGURE 4", "SwapBench: seven open judges, five families",
+           "Figure 4. Mean per-pair position effect of seven open judges on SwapBench, whose 143 "
+           "stimuli are judged in a 2×2 length composition and both orders with exact verdict "
+           "probabilities. Arrows mark the LBW students, evaluated on responses and filler never seen "
+           "in training.")
+
+
 def links():
-    rows = [("paper", "Paper", "tmlr/paper_tmlr.pdf", "TMLR submission build, 13 pages"),
-            ("code", "Code", "analyze_tmlr.py", "reproduces every pilot number"),
+    rows = [("code", "Code", "code/  ·  runpod/", "reproduces every number and figure"),
             ("web", "Website", "johansv.netlify.app", ""),
             ("mail", "Email", "johan.varughesee@gmail.com", "")]
     for key, lab, val, note in rows:
@@ -391,82 +531,6 @@ def links():
         p.save(f"link-{key}")
 
 
-def figure():
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-    from matplotlib import font_manager
-    for k in ("r", "i"):
-        font_manager.fontManager.addfont(str(FONT_PATHS[k]))
-    fam = TTFont(FONT_PATHS["r"])["name"].getDebugName(1)
-    rows = ["gpt-oss-20b", "gpt-oss-120b", "gemma-3-27b", "groq-qwen", "groq-allam",
-            "mistral-small", "cohere-command-r", "Pooled"]
-    lab = dict(zip(rows, ["gpt-oss-20b", "gpt-oss-120b", "gemma", "qwen3-27b",
-                          "allam-2-7b", "mistral-small", "command-r", "Pooled, 7 judges"]))
-    for th, c in [("light", THEMES["light"])]:
-        plt.rcParams.update({"font.family": fam, "font.size": 13, "svg.fonttype": "path"})
-        fig, ax = plt.subplots(figsize=(10, 4.6))
-        fig.patch.set_alpha(0)
-        ax.patch.set_alpha(0)
-        ax.axvline(0, color=c["mut"], lw=0.9)
-        for y, k in enumerate(rows[::-1]):
-            o = PV[k]
-            for cd, col, mk, dy, face in (("legacy", c["acc"], "s", 0.17, "none"),
-                                          ("half", c["blue"], "o", -0.17, c["blue"])):
-                s = o[cd]
-                ax.plot([100 * v for v in s["ci"]], [y + dy] * 2, color=col, lw=2.2,
-                        solid_capstyle="round")
-                ax.plot(100 * s["i"], y + dy, marker=mk, ms=7, mfc=face, mec=col, mew=1.8)
-            if "scale" in o["half"]:
-                cb = 100 * o["half"]["scale"]["curv_baseline"]
-                ax.plot([cb, cb], [y - 0.38, y + 0.02], color=c["ink"], lw=1.6)
-        ax.set_yticks(range(len(rows)))
-        ax.set_yticklabels([lab[k] for k in rows[::-1]], color=c["ink"])
-        ax.set_xlim(-10, 32)
-        ax.tick_params(colors=c["mut"], length=0)
-        ax.xaxis.grid(True, color=c["rule"], lw=0.7)
-        ax.set_axisbelow(True)
-        for s in ax.spines.values():
-            s.set_visible(False)
-        ax.set_xlabel("position × length interaction, percentage points of win rate",
-                      color=c["mut"])
-        h = [plt.Line2D([], [], color=c["acc"], marker="s", mfc="none", mew=1.8, lw=2.2,
-                        label="tie counted for slot B"),
-             plt.Line2D([], [], color=c["blue"], marker="o", lw=2.2, label="tie scored ½"),
-             plt.Line2D([], [], color=c["ink"], marker="|", ms=11, lw=0, mew=1.6,
-                        label="curvature-only baseline")]
-        lg = ax.legend(handles=h, loc="lower right", frameon=False, ncol=1)
-        for t in lg.get_texts():
-            t.set_color(c["ink"])
-        fig.tight_layout()
-        buf = io.StringIO()
-        fig.savefig(buf, format="svg", transparent=True)
-        plt.close(fig)
-        body = buf.getvalue()
-        body = body[body.index("<svg"):]
-        (OUT / f"_fig-{th}.svg").write_text(body, encoding="utf-8")
-    # wrap with a caption panel
-    import re
-    for th in ("light",):
-        body = (OUT / f"_fig-{th}.svg").read_text(encoding="utf-8")
-        inner = re.sub(r"^<svg[^>]*>", "", body).rsplit("</svg>", 1)[0]
-        inner = re.sub(r"<metadata>.*?</metadata>", "", inner, flags=re.S)
-        vb = re.search(r'viewBox="([^"]+)"', body).group(1).split()
-        sc = 988 / float(vb[2])
-        fh = float(vb[3]) * sc
-        p = Panel(int(fh + 120), "Figure 1. Per-judge position-length interaction "
-                                 "under two tie codings, with curvature baselines.")
-        head(p, "FIGURE 1", "Ties, curvature, and what survives")
-        p.raw(f'<g transform="translate(6,46) scale({sc:.4f})">{inner}</g>')
-        y = p.para(6, fh + 70, "Figure 1. Each judge's interaction with 95% intervals "
-                   "over 12 stimuli. Squares count a tie for slot B; circles score it ½. "
-                   "Ticks mark the interaction an additive log-odds judge would show "
-                   "through curvature alone.", 988, "i", 15, 21, "mut")
-        p.h = int(y + 4)
-        (OUT / "figure.svg").write_text(p.render(th), encoding="utf-8")
-        (OUT / f"_fig-{th}.svg").unlink()
-
-
 if __name__ == "__main__":
-    plate(); highlights(); abstract(); theory(); table(); figure(); links()
+    plate(); highlights(); abstract(); theory(); table(); figure(); swapbench(); links()
     print(sorted(x.name for x in OUT.glob("*.svg")))

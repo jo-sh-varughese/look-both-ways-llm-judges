@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software or data, please cite both the software (this record) and the accompanying paper."
-title: "Do LLM-Judge Biases Compose? Code and data for a label-free, scale-aware test of position-length interaction"
-version: 2.0.0
-date-released: 2026-10-20
+title: "Look Both Ways: code and data for measuring and removing pair-specific position bias in LLM judges"
+version: 3.0.0
+date-released: 2026-12-03
 license: MIT
 type: software
 authors:
@@ -10,33 +10,37 @@ authors:
     given-names: Johan S
     email: mail2joshvarkey@gmail.com
     orcid: "https://orcid.org/0009-0008-7393-6228"
-    # affiliation: ""
+    affiliation: "Mar Baselios College of Engineering and Technology, Thiruvananthapuram"
 repository-code: "https://github.com/jo-sh-varughese/Toward-Interaction-Aware-Bias-Correction-in-LLM-as-a-Judge-Evaluation"
 # doi: "10.5281/zenodo.XXXXXXX"   # fill in the concept DOI once reserved
 keywords:
   - LLM-as-a-judge
   - position bias
-  - verbosity bias
-  - bias interaction
-  - prediction-powered inference
+  - length bias
+  - swap symmetry
+  - self-distillation
+  - evaluation benchmark
   - leaderboard evaluation
 abstract: >-
-  Code and judgment data for "Do LLM-Judge Biases Compose? A Label-Free,
-  Scale-Aware Test for Position-Length Interaction". Includes the
-  Swap-Symmetry Interaction Test (SSIT), the pilot analysis with
-  swap-equivariant tie coding, stimulus-clustered inference and curvature
-  baselines (analyze_tmlr.py), Interaction-Aware Swap Correction (IASC),
-  the simulations behind the paper's tables, and a multi-provider
-  judgment collector.
+  Code and data for "Look Both Ways: Measuring and Removing Pair-Specific
+  Position Bias in LLM Judges". Includes SwapBench (143 MT-Bench stimuli judged
+  in a 2x2 length composition and both orders with exact verdict
+  probabilities, with filler and content-preserving restatement padding),
+  Look Both Ways (label-free training of a judge to produce its own
+  order-averaged verdict, the nearest position-free judge, from one call),
+  held-out and expert-vote evaluations of three judges, the frontier-judge
+  analysis of 119,813 Arena-Hard verdicts, GPU job scripts, and generators for
+  every reported table, figure and number.
 preferred-citation:
   type: unpublished
   title: >-
-    Do LLM-Judge Biases Compose? A Label-Free, Scale-Aware Test for
-    Position-Length Interaction
+    Look Both Ways: Measuring and Removing Pair-Specific Position Bias in
+    LLM Judges
   authors:
     - family-names: Varughese
       given-names: Johan S
       email: mail2joshvarkey@gmail.com
       orcid: "https://orcid.org/0009-0008-7393-6228"
+      affiliation: "Mar Baselios College of Engineering and Technology, Thiruvananthapuram"
   year: 2026
-  notes: Manuscript prepared for Transactions on Machine Learning Research.
+  notes: Manuscript in preparation.

@@ -1,0 +1,44 @@
+{
+ "Claude-3-Opus": {
+  "rho_oracle": 0.41741979611378915,
+  "bstar_oracle": 0.23673058237198386,
+  "rho_verdict": 0.9794028555604261,
+  "bstar_verdict": 0.8564829472168065
+ },
+ "Claude-3.5-Sonnet": {
+  "rho_oracle": 0.3013649060213343,
+  "bstar_oracle": 0.16415605883713813,
+  "rho_verdict": 0.986656633113263,
+  "bstar_verdict": 0.8844865077718754
+ },
+ "GPT-4-Turbo": {
+  "rho_oracle": 0.3787462582060912,
+  "bstar_oracle": 0.21180348783193104,
+  "rho_verdict": 0.9669055740743747,
+  "bstar_verdict": 0.8180812656001992
+ },
+ "GPT-4.1": {
+  "rho_oracle": 0.33487429427821414,
+  "bstar_oracle": 0.184447607003826,
+  "rho_verdict": 0.9798179024759484,
+  "bstar_verdict": 0.8579362906156127
+ },
+ "Gemini-1.5-Pro": {
+  "rho_oracle": 0.4123468879640773,
+  "bstar_oracle": 0.23341464138954315,
+  "rho_verdict": 0.9235567150332625,
+  "bstar_verdict": 0.7235162121086709
+ },
+ "Gemini-2.5": {
+  "rho_oracle": 0.2977278723107743,
+  "bstar_oracle": 0.16198321753724665,
+  "rho_verdict": 0.965820850631261,
+  "bstar_verdict": 0.8151239621564249
+ },
+ "Llama-3-70B": {
+  "rho_oracle": 0.38515598172092347,
+  "bstar_oracle": 0.2158800995516843,
+  "rho_verdict": 0.9687384317298418,
+  "bstar_verdict": 0.823190587721812
+ }
+}

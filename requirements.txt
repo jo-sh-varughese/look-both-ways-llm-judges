@@ -1,12 +1,23 @@
-# Analysis, simulations and figures (analyze_tmlr.py, sim_ssit_*.py,
-# make_tmlr_figures.py, ssit.py, iasc.py)
+# Analysis, tables and figures (code/): CPU only
 numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+scikit-learn>=1.3
+statsmodels>=0.14
 matplotlib>=3.7
+pyarrow>=14
+requests>=2.31
 
-# Judgment collector (collect_free.py): Groq-served judges only;
-# the other providers are called over plain HTTPS
-groq>=0.9
+# GPU jobs (runpod/): versions pinned on the pods used for the paper
+torch>=2.4
+transformers==4.47.1
+peft==0.13.2
+accelerate==1.2.1
+sentencepiece
+protobuf
+hf_transfer
+# vllm   # optional fast backend for judge_gpu.py
 
-# README panels (assets/make_readme_assets.py) only
+# README panels (assets/make_readme_assets.py)
 fonttools>=4.47
 brotli>=1.1

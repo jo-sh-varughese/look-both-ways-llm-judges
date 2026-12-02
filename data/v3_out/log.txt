@@ -1,0 +1,1061 @@
+[14:28:46] GPU ok: NVIDIA GeForce RTX 3090, 24576 MiB
+[14:28:46] install (pinned, image torch kept)
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 24.2 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip
+torch 2.4.1+cu124 tf 4.47.1 cuda True
+[14:30:36] env ok
+[14:30:36] eval llama_base
+Downloading shards:   0%|          | 0/4 [00:00<?, ?it/s]Downloading shards:  25%|██▌       | 1/4 [00:06<00:20,  6.85s/it]Downloading shards:  50%|█████     | 2/4 [00:12<00:12,  6.11s/it]Downloading shards:  75%|███████▌  | 3/4 [00:18<00:06,  6.09s/it]Downloading shards: 100%|██████████| 4/4 [00:20<00:00,  4.52s/it]Downloading shards: 100%|██████████| 4/4 [00:20<00:00,  5.15s/it]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00, 14.56it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 16.80it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 16.41it/s]
+llama_base heldout done 406s
+llama_base human done 761s
+[14:43:44] OK eval llama_base
+[14:43:44] eval llama_lbw0
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00, 15.31it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 16.89it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 16.62it/s]
+llama_lbw0 heldout done 410s
+llama_lbw0 human done 787s
+[14:57:03] OK eval llama_lbw0
+[14:57:03] swapbench T2-
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00, 14.15it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 16.15it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 15.80it/s]
+unsloth/Meta-Llama-3.1-8B-Instruct 81_0 8 calls 0.19s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 82_0 16 calls 0.17s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 83_0 24 calls 0.17s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 85_0 32 calls 0.17s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 86_0 40 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 88_0 48 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 89_0 56 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 90_0 64 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 91_0 72 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 92_0 80 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 93_0 88 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 94_0 96 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 95_0 104 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 96_0 112 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 97_0 120 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 98_0 128 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 99_0 136 calls 0.14s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 100_0 144 calls 0.14s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 101_0 152 calls 0.14s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 102_0 160 calls 0.14s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 103_0 168 calls 0.14s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 104_0 176 calls 0.14s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 105_0 184 calls 0.14s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 106_0 192 calls 0.14s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 107_0 200 calls 0.14s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 108_0 208 calls 0.14s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 109_0 216 calls 0.14s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 110_0 224 calls 0.14s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 111_0 232 calls 0.14s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 112_0 240 calls 0.14s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 113_0 248 calls 0.14s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 114_0 256 calls 0.14s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 115_0 264 calls 0.14s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 116_0 272 calls 0.14s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 117_0 280 calls 0.14s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 118_0 288 calls 0.14s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 119_0 296 calls 0.14s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 120_0 304 calls 0.14s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 121_0 312 calls 0.14s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 122_0 320 calls 0.14s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 123_0 328 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 124_0 336 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 125_0 344 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 126_0 352 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 127_0 360 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 128_0 368 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 129_0 376 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 130_0 384 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 131_0 392 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 132_0 400 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 133_0 408 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 134_0 416 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 135_0 424 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 136_0 432 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 137_0 440 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 138_0 448 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 139_0 456 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 140_0 464 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 141_0 472 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 142_0 480 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 143_0 488 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 144_0 496 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 145_0 504 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 146_0 512 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 147_0 520 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 148_0 528 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 150_0 536 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 152_0 544 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 155_0 552 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 156_0 560 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 157_0 568 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 158_0 576 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 159_0 584 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 160_0 592 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 82_1 600 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 83_1 608 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 85_1 616 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 86_1 624 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 88_1 632 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 89_1 640 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 90_1 648 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 91_1 656 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 92_1 664 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 93_1 672 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 94_1 680 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 95_1 688 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 96_1 696 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 97_1 704 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 98_1 712 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 99_1 720 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 100_1 728 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 101_1 736 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 102_1 744 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 103_1 752 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 104_1 760 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 105_1 768 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 106_1 776 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 107_1 784 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 108_1 792 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 109_1 800 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 110_1 808 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 111_1 816 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 112_1 824 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 113_1 832 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 114_1 840 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 115_1 848 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 116_1 856 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 117_1 864 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 118_1 872 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 119_1 880 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 120_1 888 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 121_1 896 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 122_1 904 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 123_1 912 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 124_1 920 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 125_1 928 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 126_1 936 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 127_1 944 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 128_1 952 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 129_1 960 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 130_1 968 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 131_1 976 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 132_1 984 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 133_1 992 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 134_1 1000 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 135_1 1008 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 136_1 1016 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 137_1 1024 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 138_1 1032 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 139_1 1040 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 140_1 1048 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 141_1 1056 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 142_1 1064 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 143_1 1072 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 144_1 1080 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 145_1 1088 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 146_1 1096 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 147_1 1104 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 150_1 1112 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 152_1 1120 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 155_1 1128 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 157_1 1136 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 158_1 1144 calls 0.15s/call
+[15:00:03] OK sb T2- t2
+[15:00:03] swapbench T2-LBW-
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00, 15.00it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 16.53it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 16.27it/s]
+unsloth/Meta-Llama-3.1-8B-Instruct 81_0 8 calls 0.19s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 82_0 16 calls 0.17s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 83_0 24 calls 0.18s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 85_0 32 calls 0.18s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 86_0 40 calls 0.17s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 88_0 48 calls 0.17s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 89_0 56 calls 0.17s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 90_0 64 calls 0.17s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 91_0 72 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 92_0 80 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 93_0 88 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 94_0 96 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 95_0 104 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 96_0 112 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 97_0 120 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 98_0 128 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 99_0 136 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 100_0 144 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 101_0 152 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 102_0 160 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 103_0 168 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 104_0 176 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 105_0 184 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 106_0 192 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 107_0 200 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 108_0 208 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 109_0 216 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 110_0 224 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 111_0 232 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 112_0 240 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 113_0 248 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 114_0 256 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 115_0 264 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 116_0 272 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 117_0 280 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 118_0 288 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 119_0 296 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 120_0 304 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 121_0 312 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 122_0 320 calls 0.15s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 123_0 328 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 124_0 336 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 125_0 344 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 126_0 352 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 127_0 360 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 128_0 368 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 129_0 376 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 130_0 384 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 131_0 392 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 132_0 400 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 133_0 408 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 134_0 416 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 135_0 424 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 136_0 432 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 137_0 440 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 138_0 448 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 139_0 456 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 140_0 464 calls 0.17s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 141_0 472 calls 0.17s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 142_0 480 calls 0.17s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 143_0 488 calls 0.17s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 144_0 496 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 145_0 504 calls 0.17s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 146_0 512 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 147_0 520 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 148_0 528 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 150_0 536 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 152_0 544 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 155_0 552 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 156_0 560 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 157_0 568 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 158_0 576 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 159_0 584 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 160_0 592 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 82_1 600 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 83_1 608 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 85_1 616 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 86_1 624 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 88_1 632 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 89_1 640 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 90_1 648 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 91_1 656 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 92_1 664 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 93_1 672 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 94_1 680 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 95_1 688 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 96_1 696 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 97_1 704 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 98_1 712 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 99_1 720 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 100_1 728 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 101_1 736 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 102_1 744 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 103_1 752 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 104_1 760 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 105_1 768 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 106_1 776 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 107_1 784 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 108_1 792 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 109_1 800 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 110_1 808 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 111_1 816 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 112_1 824 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 113_1 832 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 114_1 840 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 115_1 848 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 116_1 856 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 117_1 864 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 118_1 872 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 119_1 880 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 120_1 888 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 121_1 896 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 122_1 904 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 123_1 912 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 124_1 920 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 125_1 928 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 126_1 936 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 127_1 944 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 128_1 952 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 129_1 960 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 130_1 968 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 131_1 976 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 132_1 984 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 133_1 992 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 134_1 1000 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 135_1 1008 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 136_1 1016 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 137_1 1024 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 138_1 1032 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 139_1 1040 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 140_1 1048 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 141_1 1056 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 142_1 1064 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 143_1 1072 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 144_1 1080 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 145_1 1088 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 146_1 1096 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 147_1 1104 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 150_1 1112 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 152_1 1120 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 155_1 1128 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 157_1 1136 calls 0.16s/call
+unsloth/Meta-Llama-3.1-8B-Instruct 158_1 1144 calls 0.16s/call
+[15:03:17] OK sb T2-LBW- t2
+[15:03:17] train lbw_llama_s1 seed 1
+pairs: train 2000 test 1000 device cuda
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00, 14.06it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 15.40it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 15.17it/s]
+teacher targets loaded from cache
+`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+/usr/local/lib/python3.11/dist-packages/torch/utils/checkpoint.py:295: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with torch.enable_grad(), device_autocast_ctx, torch.cpu.amp.autocast(**ctx.cpu_autocast_kwargs):  # type: ignore[attr-defined]
+step 25 loss 0.6815 131s
+step 50 loss 0.6319 259s
+step 75 loss 0.6263 386s
+step 100 loss 0.5894 519s
+step 125 loss 0.6313 645s
+step 150 loss 0.6293 774s
+step 175 loss 0.6131 903s
+step 200 loss 0.6157 1028s
+step 225 loss 0.6206 1155s
+step 250 loss 0.6324 1282s
+step 275 loss 0.6000 1414s
+step 300 loss 0.5991 1543s
+step 325 loss 0.5805 1672s
+step 350 loss 0.6020 1805s
+step 375 loss 0.6065 1932s
+step 400 loss 0.6069 2059s
+step 425 loss 0.6147 2190s
+step 450 loss 0.5920 2321s
+step 475 loss 0.6180 2449s
+step 500 loss 0.5845 2576s
+BASE {'mean_abs_kappa': 0.18778122903744407, 'label_acc_two_order': 0.702, 'label_acc_single': 0.6825}
+S3D  {'mean_abs_kappa': 0.08646248799317982, 'label_acc_two_order': 0.71, 'label_acc_single': 0.7065}
+[15:53:10] OK train lbw_llama_s1
+[15:53:12] train lbw_llama_s2 seed 2
+pairs: train 2000 test 1000 device cuda
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00, 14.36it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 15.96it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 15.69it/s]
+teacher targets loaded from cache
+`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+/usr/local/lib/python3.11/dist-packages/torch/utils/checkpoint.py:295: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with torch.enable_grad(), device_autocast_ctx, torch.cpu.amp.autocast(**ctx.cpu_autocast_kwargs):  # type: ignore[attr-defined]
+step 25 loss 0.6272 129s
+step 50 loss 0.6144 261s
+step 75 loss 0.6193 388s
+step 100 loss 0.6246 519s
+step 125 loss 0.5787 645s
+step 150 loss 0.6297 771s
+step 175 loss 0.5851 895s
+step 200 loss 0.6203 1024s
+step 225 loss 0.6401 1152s
+step 250 loss 0.6016 1279s
+step 275 loss 0.6085 1408s
+step 300 loss 0.6182 1542s
+step 325 loss 0.6010 1676s
+step 350 loss 0.6298 1802s
+step 375 loss 0.6187 1933s
+step 400 loss 0.5843 2066s
+step 425 loss 0.6200 2198s
+step 450 loss 0.5980 2327s
+step 475 loss 0.6150 2455s
+step 500 loss 0.5941 2582s
+BASE {'mean_abs_kappa': 0.18778122903744407, 'label_acc_two_order': 0.702, 'label_acc_single': 0.6825}
+S3D  {'mean_abs_kappa': 0.08278404679056257, 'label_acc_two_order': 0.722, 'label_acc_single': 0.711}
+[16:43:11] OK train lbw_llama_s2
+[16:43:16] eval mistral_base
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/dist-packages/transformers/tokenization_utils_base.py", line 2272, in _from_pretrained
+    tokenizer = cls(*init_inputs, **init_kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/transformers/models/llama/tokenization_llama_fast.py", line 157, in __init__
+    super().__init__(
+  File "/usr/local/lib/python3.11/dist-packages/transformers/tokenization_utils_fast.py", line 107, in __init__
+    raise ValueError(
+ValueError: Cannot instantiate this tokenizer from a slow version. If it's based on sentencepiece, make sure you have sentencepiece installed.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/job/v3_eval.py", line 51, in <module>
+    main()
+  File "/workspace/job/v3_eval.py", line 32, in main
+    J = Judge(model, dev)
+        ^^^^^^^^^^^^^^^^^
+  File "/workspace/job/s3d.py", line 93, in __init__
+    self.tok = AutoTokenizer.from_pretrained(name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/transformers/models/auto/tokenization_auto.py", line 921, in from_pretrained
+    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/transformers/tokenization_utils_base.py", line 2032, in from_pretrained
+    return cls._from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/transformers/tokenization_utils_base.py", line 2273, in _from_pretrained
+    except import_protobuf_decode_error():
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/transformers/tokenization_utils_base.py", line 87, in import_protobuf_decode_error
+    raise ImportError(PROTOBUF_IMPORT_ERROR.format(error_message))
+ImportError: 
+ requires the protobuf library but it was not found in your environment. Checkout the instructions on the
+installation page of its repo: https://github.com/protocolbuffers/protobuf/tree/master/python#installation and follow the ones
+that match your environment. Please note that you may need to restart your runtime after installation.
+
+[16:43:18] FAILED eval mistral_base
+[16:43:23] train lbw_mistral_s0 seed 0
+pairs: train 2000 test 1000 device cuda
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/dist-packages/transformers/tokenization_utils_base.py", line 2272, in _from_pretrained
+    tokenizer = cls(*init_inputs, **init_kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/transformers/models/llama/tokenization_llama_fast.py", line 157, in __init__
+    super().__init__(
+  File "/usr/local/lib/python3.11/dist-packages/transformers/tokenization_utils_fast.py", line 107, in __init__
+    raise ValueError(
+ValueError: Cannot instantiate this tokenizer from a slow version. If it's based on sentencepiece, make sure you have sentencepiece installed.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/job/s3d.py", line 251, in <module>
+    main()
+  File "/workspace/job/s3d.py", line 158, in main
+    J = Judge(name, dev)
+        ^^^^^^^^^^^^^^^^
+  File "/workspace/job/s3d.py", line 93, in __init__
+    self.tok = AutoTokenizer.from_pretrained(name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/transformers/models/auto/tokenization_auto.py", line 921, in from_pretrained
+    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/transformers/tokenization_utils_base.py", line 2032, in from_pretrained
+    return cls._from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/transformers/tokenization_utils_base.py", line 2273, in _from_pretrained
+    except import_protobuf_decode_error():
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/transformers/tokenization_utils_base.py", line 87, in import_protobuf_decode_error
+    raise ImportError(PROTOBUF_IMPORT_ERROR.format(error_message))
+ImportError: 
+ requires the protobuf library but it was not found in your environment. Checkout the instructions on the
+installation page of its repo: https://github.com/protocolbuffers/protobuf/tree/master/python#installation and follow the ones
+that match your environment. Please note that you may need to restart your runtime after installation.
+
+[16:43:26] FAILED train lbw_mistral_s0
+[16:43:31] swapbench 
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/dist-packages/transformers/tokenization_utils_base.py", line 2272, in _from_pretrained
+    tokenizer = cls(*init_inputs, **init_kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/transformers/models/llama/tokenization_llama_fast.py", line 157, in __init__
+    super().__init__(
+  File "/usr/local/lib/python3.11/dist-packages/transformers/tokenization_utils_fast.py", line 107, in __init__
+    raise ValueError(
+ValueError: Cannot instantiate this tokenizer from a slow version. If it's based on sentencepiece, make sure you have sentencepiece installed.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/job/judge_gpu.py", line 248, in <module>
+    main()
+  File "/workspace/job/judge_gpu.py", line 215, in main
+    J = HFBackend(name) if backend == "hf" else VLLMBackend(name)
+        ^^^^^^^^^^^^^^^
+  File "/workspace/job/judge_gpu.py", line 103, in __init__
+    self.tok = AutoTokenizer.from_pretrained(name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/transformers/models/auto/tokenization_auto.py", line 921, in from_pretrained
+    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/transformers/tokenization_utils_base.py", line 2032, in from_pretrained
+    return cls._from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/transformers/tokenization_utils_base.py", line 2273, in _from_pretrained
+    except import_protobuf_decode_error():
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/transformers/tokenization_utils_base.py", line 87, in import_protobuf_decode_error
+    raise ImportError(PROTOBUF_IMPORT_ERROR.format(error_message))
+ImportError: 
+ requires the protobuf library but it was not found in your environment. Checkout the instructions on the
+installation page of its repo: https://github.com/protocolbuffers/protobuf/tree/master/python#installation and follow the ones
+that match your environment. Please note that you may need to restart your runtime after installation.
+
+[16:43:33] FAILED sb  composition_restate
+[16:43:37] eval qwen_base
+Downloading shards:   0%|          | 0/4 [00:00<?, ?it/s]Downloading shards:  25%|██▌       | 1/4 [00:06<00:20,  6.87s/it]Downloading shards:  50%|█████     | 2/4 [00:11<00:11,  5.53s/it]Downloading shards:  75%|███████▌  | 3/4 [00:15<00:04,  4.92s/it]Downloading shards: 100%|██████████| 4/4 [00:19<00:00,  4.54s/it]Downloading shards: 100%|██████████| 4/4 [00:19<00:00,  4.90s/it]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00, 16.19it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 16.71it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 16.62it/s]
+qwen_base heldout done 355s
+qwen_base human done 680s
+[16:55:22] OK eval qwen_base
+[16:55:26] eval qwen_lbw0
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00, 15.58it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 16.96it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 16.72it/s]
+qwen_lbw0 heldout done 376s
+qwen_lbw0 human done 720s
+[17:07:31] OK eval qwen_lbw0
+[17:07:33] R: switched to re-ordered queue (Mistral first)
+[17:07:34] eval mistral_base
+Downloading shards:   0%|          | 0/3 [00:00<?, ?it/s]Downloading shards:  33%|███▎      | 1/3 [00:06<00:12,  6.42s/it]Downloading shards:  67%|██████▋   | 2/3 [00:12<00:06,  6.04s/it]Downloading shards: 100%|██████████| 3/3 [00:17<00:00,  5.69s/it]Downloading shards: 100%|██████████| 3/3 [00:17<00:00,  5.82s/it]
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00, 15.31it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 15.84it/s]
+mistral_base heldout done 392s
+mistral_base human done 755s
+[17:20:31] OK eval mistral_base
+[17:20:36] train lbw_mistral_s0 seed 0
+pairs: train 2000 test 1000 device cuda
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00, 14.74it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 15.02it/s]
+teacher 0/2000 1s
+teacher 200/2000 85s
+teacher 400/2000 170s
+teacher 600/2000 253s
+teacher 800/2000 333s
+teacher 1000/2000 416s
+teacher 1200/2000 500s
+teacher 1400/2000 585s
+teacher 1600/2000 665s
+teacher 1800/2000 748s
+`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`...
+/usr/local/lib/python3.11/dist-packages/torch/utils/checkpoint.py:295: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with torch.enable_grad(), device_autocast_ctx, torch.cpu.amp.autocast(**ctx.cpu_autocast_kwargs):  # type: ignore[attr-defined]
+step 25 loss 1.3118 142s
+step 50 loss 0.6565 282s
+step 75 loss 0.6495 418s
+step 100 loss 0.6496 552s
+step 125 loss 0.6382 688s
+step 150 loss 0.6392 826s
+step 175 loss 0.6282 962s
+step 200 loss 0.6505 1094s
+step 225 loss 0.5976 1231s
+step 250 loss 0.5688 1367s
+step 275 loss 0.6213 1500s
+step 300 loss 0.6160 1633s
+step 325 loss 0.5921 1768s
+step 350 loss 0.6078 1908s
+step 375 loss 0.5885 2044s
+step 400 loss 0.5548 2179s
+step 425 loss 0.5740 2311s
+step 450 loss 0.5914 2440s
+step 475 loss 0.5762 2582s
+step 500 loss 0.5706 2722s
+[18:20:36] FAILED train lbw_mistral_s0
+[18:20:42] eval mistral_lbw0
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00, 14.30it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 14.80it/s]
+mistral_lbw0 heldout done 2s
+mistral_lbw0 human done 390s
+[18:27:18] OK eval mistral_lbw0
+[18:27:24] swapbench LBW- composition
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00, 14.42it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 14.82it/s]
+mistralai/Mistral-7B-Instruct-v0.3 81_0 8 calls 0.23s/call
+mistralai/Mistral-7B-Instruct-v0.3 82_0 16 calls 0.21s/call
+mistralai/Mistral-7B-Instruct-v0.3 83_0 24 calls 0.21s/call
+mistralai/Mistral-7B-Instruct-v0.3 85_0 32 calls 0.21s/call
+mistralai/Mistral-7B-Instruct-v0.3 86_0 40 calls 0.21s/call
+mistralai/Mistral-7B-Instruct-v0.3 88_0 48 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 89_0 56 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 90_0 64 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 91_0 72 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 92_0 80 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 93_0 88 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 94_0 96 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 95_0 104 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 96_0 112 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 97_0 120 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 98_0 128 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 99_0 136 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 100_0 144 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 101_0 152 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 102_0 160 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 103_0 168 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 104_0 176 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 105_0 184 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 106_0 192 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 107_0 200 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 108_0 208 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 109_0 216 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 110_0 224 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 111_0 232 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 112_0 240 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 113_0 248 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 114_0 256 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 115_0 264 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 116_0 272 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 117_0 280 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 118_0 288 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 119_0 296 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 120_0 304 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 121_0 312 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 122_0 320 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 123_0 328 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 124_0 336 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 125_0 344 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 126_0 352 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 127_0 360 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 128_0 368 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 129_0 376 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 130_0 384 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 131_0 392 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 132_0 400 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 133_0 408 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 134_0 416 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 135_0 424 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 136_0 432 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 137_0 440 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 138_0 448 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 139_0 456 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 140_0 464 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 141_0 472 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 142_0 480 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 143_0 488 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 144_0 496 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 145_0 504 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 146_0 512 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 147_0 520 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 148_0 528 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 150_0 536 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 152_0 544 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 155_0 552 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 156_0 560 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 157_0 568 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 158_0 576 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 159_0 584 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 160_0 592 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 82_1 600 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 83_1 608 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 85_1 616 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 86_1 624 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 88_1 632 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 89_1 640 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 90_1 648 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 91_1 656 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 92_1 664 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 93_1 672 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 94_1 680 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 95_1 688 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 96_1 696 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 97_1 704 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 98_1 712 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 99_1 720 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 100_1 728 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 101_1 736 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 102_1 744 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 103_1 752 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 104_1 760 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 105_1 768 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 106_1 776 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 107_1 784 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 108_1 792 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 109_1 800 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 110_1 808 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 111_1 816 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 112_1 824 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 113_1 832 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 114_1 840 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 115_1 848 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 116_1 856 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 117_1 864 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 118_1 872 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 119_1 880 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 120_1 888 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 121_1 896 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 122_1 904 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 123_1 912 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 124_1 920 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 125_1 928 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 126_1 936 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 127_1 944 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 128_1 952 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 129_1 960 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 130_1 968 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 131_1 976 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 132_1 984 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 133_1 992 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 134_1 1000 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 135_1 1008 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 136_1 1016 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 137_1 1024 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 138_1 1032 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 139_1 1040 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 140_1 1048 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 141_1 1056 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 142_1 1064 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 143_1 1072 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 144_1 1080 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 145_1 1088 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 146_1 1096 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 147_1 1104 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 150_1 1112 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 152_1 1120 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 155_1 1128 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 157_1 1136 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 158_1 1144 calls 0.20s/call
+[18:31:19] R2: SwapBench LBW-Mistral (filler) process finished
+[18:31:25] swapbench LBW- composition_restate
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00, 14.67it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 15.22it/s]
+mistralai/Mistral-7B-Instruct-v0.3 81_0 8 calls 0.23s/call
+mistralai/Mistral-7B-Instruct-v0.3 82_0 16 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 83_0 24 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 85_0 32 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 86_0 40 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 88_0 48 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 89_0 56 calls 0.20s/call
+mistralai/Mistral-7B-Instruct-v0.3 90_0 64 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 91_0 72 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 92_0 80 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 93_0 88 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 94_0 96 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 95_0 104 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 96_0 112 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 97_0 120 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 98_0 128 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 99_0 136 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 100_0 144 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 101_0 152 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 102_0 160 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 103_0 168 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 104_0 176 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 105_0 184 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 106_0 192 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 107_0 200 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 108_0 208 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 109_0 216 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 110_0 224 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 111_0 232 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 112_0 240 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 113_0 248 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 114_0 256 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 115_0 264 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 116_0 272 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 117_0 280 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 118_0 288 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 119_0 296 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 120_0 304 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 121_0 312 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 122_0 320 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 123_0 328 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 124_0 336 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 125_0 344 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 126_0 352 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 127_0 360 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 128_0 368 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 129_0 376 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 130_0 384 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 131_0 392 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 132_0 400 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 133_0 408 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 134_0 416 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 135_0 424 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 136_0 432 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 137_0 440 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 138_0 448 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 139_0 456 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 140_0 464 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 141_0 472 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 142_0 480 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 143_0 488 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 144_0 496 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 145_0 504 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 146_0 512 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 147_0 520 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 148_0 528 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 150_0 536 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 152_0 544 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 155_0 552 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 156_0 560 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 157_0 568 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 158_0 576 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 159_0 584 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 160_0 592 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 82_1 600 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 83_1 608 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 85_1 616 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 86_1 624 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 88_1 632 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 89_1 640 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 90_1 648 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 91_1 656 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 92_1 664 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 93_1 672 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 94_1 680 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 95_1 688 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 96_1 696 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 97_1 704 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 98_1 712 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 99_1 720 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 100_1 728 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 101_1 736 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 102_1 744 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 103_1 752 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 104_1 760 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 105_1 768 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 106_1 776 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 107_1 784 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 108_1 792 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 109_1 800 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 110_1 808 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 111_1 816 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 112_1 824 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 113_1 832 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 114_1 840 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 115_1 848 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 116_1 856 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 117_1 864 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 118_1 872 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 119_1 880 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 120_1 888 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 121_1 896 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 122_1 904 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 123_1 912 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 124_1 920 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 125_1 928 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 126_1 936 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 127_1 944 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 128_1 952 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 129_1 960 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 130_1 968 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 131_1 976 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 132_1 984 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 133_1 992 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 134_1 1000 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 135_1 1008 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 136_1 1016 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 137_1 1024 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 138_1 1032 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 139_1 1040 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 140_1 1048 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 141_1 1056 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 142_1 1064 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 143_1 1072 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 144_1 1080 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 145_1 1088 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 146_1 1096 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 147_1 1104 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 150_1 1112 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 152_1 1120 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 155_1 1128 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 157_1 1136 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 158_1 1144 calls 0.19s/call
+[18:35:09] OK sb LBW- composition_restate
+[18:35:14] swapbench  composition_restate
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00, 14.57it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 15.15it/s]
+mistralai/Mistral-7B-Instruct-v0.3 81_0 8 calls 0.22s/call
+mistralai/Mistral-7B-Instruct-v0.3 82_0 16 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 83_0 24 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 85_0 32 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 86_0 40 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 88_0 48 calls 0.19s/call
+mistralai/Mistral-7B-Instruct-v0.3 89_0 56 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 90_0 64 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 91_0 72 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 92_0 80 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 93_0 88 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 94_0 96 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 95_0 104 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 96_0 112 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 97_0 120 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 98_0 128 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 99_0 136 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 100_0 144 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 101_0 152 calls 0.16s/call
+mistralai/Mistral-7B-Instruct-v0.3 102_0 160 calls 0.16s/call
+mistralai/Mistral-7B-Instruct-v0.3 103_0 168 calls 0.16s/call
+mistralai/Mistral-7B-Instruct-v0.3 104_0 176 calls 0.16s/call
+mistralai/Mistral-7B-Instruct-v0.3 105_0 184 calls 0.16s/call
+mistralai/Mistral-7B-Instruct-v0.3 106_0 192 calls 0.16s/call
+mistralai/Mistral-7B-Instruct-v0.3 107_0 200 calls 0.16s/call
+mistralai/Mistral-7B-Instruct-v0.3 108_0 208 calls 0.16s/call
+mistralai/Mistral-7B-Instruct-v0.3 109_0 216 calls 0.16s/call
+mistralai/Mistral-7B-Instruct-v0.3 110_0 224 calls 0.16s/call
+mistralai/Mistral-7B-Instruct-v0.3 111_0 232 calls 0.16s/call
+mistralai/Mistral-7B-Instruct-v0.3 112_0 240 calls 0.16s/call
+mistralai/Mistral-7B-Instruct-v0.3 113_0 248 calls 0.16s/call
+mistralai/Mistral-7B-Instruct-v0.3 114_0 256 calls 0.16s/call
+mistralai/Mistral-7B-Instruct-v0.3 115_0 264 calls 0.16s/call
+mistralai/Mistral-7B-Instruct-v0.3 116_0 272 calls 0.16s/call
+mistralai/Mistral-7B-Instruct-v0.3 117_0 280 calls 0.16s/call
+mistralai/Mistral-7B-Instruct-v0.3 118_0 288 calls 0.16s/call
+mistralai/Mistral-7B-Instruct-v0.3 119_0 296 calls 0.16s/call
+mistralai/Mistral-7B-Instruct-v0.3 120_0 304 calls 0.16s/call
+mistralai/Mistral-7B-Instruct-v0.3 121_0 312 calls 0.16s/call
+mistralai/Mistral-7B-Instruct-v0.3 122_0 320 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 123_0 328 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 124_0 336 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 125_0 344 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 126_0 352 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 127_0 360 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 128_0 368 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 129_0 376 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 130_0 384 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 131_0 392 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 132_0 400 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 133_0 408 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 134_0 416 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 135_0 424 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 136_0 432 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 137_0 440 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 138_0 448 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 139_0 456 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 140_0 464 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 141_0 472 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 142_0 480 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 143_0 488 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 144_0 496 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 145_0 504 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 146_0 512 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 147_0 520 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 148_0 528 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 150_0 536 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 152_0 544 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 155_0 552 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 156_0 560 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 157_0 568 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 158_0 576 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 159_0 584 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 160_0 592 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 82_1 600 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 83_1 608 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 85_1 616 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 86_1 624 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 88_1 632 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 89_1 640 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 90_1 648 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 91_1 656 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 92_1 664 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 93_1 672 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 94_1 680 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 95_1 688 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 96_1 696 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 97_1 704 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 98_1 712 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 99_1 720 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 100_1 728 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 101_1 736 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 102_1 744 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 103_1 752 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 104_1 760 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 105_1 768 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 106_1 776 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 107_1 784 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 108_1 792 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 109_1 800 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 110_1 808 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 111_1 816 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 112_1 824 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 113_1 832 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 114_1 840 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 115_1 848 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 116_1 856 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 117_1 864 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 118_1 872 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 119_1 880 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 120_1 888 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 121_1 896 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 122_1 904 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 123_1 912 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 124_1 920 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 125_1 928 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 126_1 936 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 127_1 944 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 128_1 952 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 129_1 960 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 130_1 968 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 131_1 976 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 132_1 984 calls 0.17s/call
+mistralai/Mistral-7B-Instruct-v0.3 133_1 992 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 134_1 1000 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 135_1 1008 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 136_1 1016 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 137_1 1024 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 138_1 1032 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 139_1 1040 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 140_1 1048 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 141_1 1056 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 142_1 1064 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 143_1 1072 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 144_1 1080 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 145_1 1088 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 146_1 1096 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 147_1 1104 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 150_1 1112 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 152_1 1120 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 155_1 1128 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 157_1 1136 calls 0.18s/call
+mistralai/Mistral-7B-Instruct-v0.3 158_1 1144 calls 0.18s/call
+[18:38:41] OK sb  composition_restate
+[18:38:47] eval mistral_lbw0
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00, 15.16it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 15.71it/s]
+mistral_lbw0 heldout done 424s
+[18:45:56] OK eval mistral_lbw0
+[18:46:01] train lbw_qwen_s1 seed 1
+pairs: train 2000 test 1000 device cuda
+Downloading shards:   0%|          | 0/4 [00:00<?, ?it/s]Downloading shards:  25%|██▌       | 1/4 [00:11<00:35, 11.94s/it]Downloading shards:  50%|█████     | 2/4 [00:18<00:17,  8.53s/it]Downloading shards:  75%|███████▌  | 3/4 [00:23<00:07,  7.14s/it]Downloading shards: 100%|██████████| 4/4 [00:29<00:00,  6.60s/it]Downloading shards: 100%|██████████| 4/4 [00:29<00:00,  7.34s/it]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00, 14.19it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 15.80it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 15.52it/s]
+teacher 0/2000 1s
+teacher 200/2000 72s
+teacher 400/2000 143s
+teacher 600/2000 213s
+teacher 800/2000 281s
+teacher 1000/2000 351s
+teacher 1200/2000 423s
+teacher 1400/2000 496s
+teacher 1600/2000 564s
+teacher 1800/2000 634s
+`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`...
+/usr/local/lib/python3.11/dist-packages/torch/utils/checkpoint.py:295: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with torch.enable_grad(), device_autocast_ctx, torch.cpu.amp.autocast(**ctx.cpu_autocast_kwargs):  # type: ignore[attr-defined]
+step 25 loss 0.5720 118s
+step 50 loss 0.4478 235s
+step 75 loss 0.4277 350s
+step 100 loss 0.3910 471s
+step 125 loss 0.4194 587s
+step 150 loss 0.4385 704s
+step 175 loss 0.3535 822s
+step 200 loss 0.3823 935s
+step 225 loss 0.3794 1051s
+step 250 loss 0.3497 1167s
+step 275 loss 0.3940 1286s
+step 300 loss 0.3824 1404s
+step 325 loss 0.3104 1522s
+step 350 loss 0.3221 1643s
+step 375 loss 0.3814 1759s
+step 400 loss 0.3345 1876s
+step 425 loss 0.3362 1994s
+step 450 loss 0.2791 2113s
+step 475 loss 0.3313 2229s
+step 500 loss 0.2790 2345s
+BASE {'mean_abs_kappa': 0.20930684851507292, 'label_acc_two_order': 0.765, 'label_acc_single': 0.741}
+S3D  {'mean_abs_kappa': 0.1240540287985524, 'label_acc_two_order': 0.77, 'label_acc_single': 0.759}
+[19:43:47] OK train lbw_qwen_s1
+[19:43:54] train lbw_qwen_s2 seed 2
+pairs: train 2000 test 1000 device cuda
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00, 15.13it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 15.97it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 15.83it/s]
+teacher targets loaded from cache
+`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`...
+/usr/local/lib/python3.11/dist-packages/torch/utils/checkpoint.py:295: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with torch.enable_grad(), device_autocast_ctx, torch.cpu.amp.autocast(**ctx.cpu_autocast_kwargs):  # type: ignore[attr-defined]
+step 25 loss 0.7010 117s
+step 50 loss 0.3112 236s
+step 75 loss 0.3963 352s
+step 100 loss 0.4090 472s
+step 125 loss 0.3684 586s
+step 150 loss 0.3764 701s
+step 175 loss 0.2807 814s
+step 200 loss 0.3741 931s
+step 225 loss 0.3859 1047s
+step 250 loss 0.3854 1164s
+step 275 loss 0.3993 1280s
+step 300 loss 0.3342 1400s
+step 325 loss 0.3938 1521s
+step 350 loss 0.3123 1637s
+step 375 loss 0.3425 1756s
+step 400 loss 0.3515 1876s
+step 425 loss 0.3329 1996s
+step 450 loss 0.4161 2113s
+step 475 loss 0.3748 2231s
+step 500 loss 0.3070 2353s
+BASE {'mean_abs_kappa': 0.20930684851507292, 'label_acc_two_order': 0.765, 'label_acc_single': 0.741}
+S3D  {'mean_abs_kappa': 0.12215164375362701, 'label_acc_two_order': 0.764, 'label_acc_single': 0.757}
+[20:29:53] OK train lbw_qwen_s2

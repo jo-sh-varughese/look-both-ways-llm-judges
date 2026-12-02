@@ -6,5 +6,28 @@ __pycache__/
 *.bbl
 *.blg
 *.synctex.gz
+*.fls
+*.fdb_latexmk
 assets/fonts/
+**/assets/fonts/
 preview-*.html
+
+# Local working copies and review packaging
+v2/
+v4/
+release/
+papers/shared/figures/_test.*
+
+# Large or re-downloadable artefacts (see README, "Data")
+*.tgz
+**/adapter/
+data/adapters/
+data/ah/
+data/ah_pairs.pkl
+data/gpu_partial/
+data/mtbench/gpt-4_pair.jsonl
+data/mtbench/gpt-4_single.jsonl
+
+# Manuscripts and earlier work are kept out of this repository
+papers/
+previous/

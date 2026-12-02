@@ -1,26 +1,27 @@
 {
-  "title": "Do LLM-Judge Biases Compose? Code and data for a label-free, scale-aware test of position-length interaction",
+  "title": "Look Both Ways: code and data for measuring and removing pair-specific position bias in LLM judges",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "language": "eng",
   "creators": [
     {
-      "name": "Varughese, Johan S"
+      "name": "Varughese, Johan S",
+      "affiliation": "Mar Baselios College of Engineering and Technology, Thiruvananthapuram",
+      "orcid": "0009-0008-7393-6228"
     }
   ],
-  "description": "<p>Code, judgment data, and analysis pipeline for the manuscript <em>Do LLM-Judge Biases Compose? A Label-Free, Scale-Aware Test for Position&ndash;Length Interaction</em>.</p><p>Pipelines that use LLMs as pairwise judges correct position and length bias in separate steps, assuming the two add. The manuscript proves that on the win-rate scale any correction applying one position offset across length conditions misstates the verbose-versus-terse contrast by exactly half the position&times;length interaction, while swap-averaging and stratified correction are exact. It introduces the Swap-Symmetry Interaction Test (SSIT), a design-based difference-in-differences over the four swap cells of each stimulus that needs no labels, and identifies two artefacts that can manufacture the effect: coding ties as votes for a slot, and link curvature near the ceiling. On seven judges from six model families, with swap-equivariant tie coding and inference clustered on 12 distinct stimuli, no judge is individually significant; the pooled interaction is +4.7 win-rate points (95% CI [1.6, 7.8]) and exceeds its curvature baseline.</p><p><strong>Contents</strong></p><ul><li><code>tmlr/</code> &mdash; manuscript source, PDF, bibliography and figure.</li><li><code>analyze_tmlr.py</code> &mdash; pilot analysis under three tie codings, stimulus-clustered sign-flip tests, curvature baselines, log-odds interaction and IASC; writes <code>results/tmlr_pilot.json</code>.</li><li><code>make_tmlr_figures.py</code> &mdash; Figure 1.</li><li><code>ssit.py</code>, <code>iasc.py</code> &mdash; reference implementations of the test and of Interaction-Aware Swap Correction.</li><li><code>sim_ssit_robustness.py</code>, <code>sim_ssit_power.py</code> &mdash; simulations behind the manuscript's Tables 1&ndash;2.</li><li><code>collect_free.py</code>, <code>make_stimulus_pairs.py</code>, <code>make_padded_v.py</code> &mdash; judgment collector, stimulus set, and length-only manipulation.</li><li><code>data/raw/</code>, <code>data/raw_padded/</code> &mdash; all parsed verdicts from seven judges (gpt-oss-20b/120b, gemma, qwen3-27b, allam-2-7b, mistral-small, command-r) under paraphrase and padding manipulations.</li><li>Earlier workshop and conference drafts are superseded and available in the repository's git history (see README).</li></ul><p>Dependencies: <code>numpy</code>, <code>matplotlib</code> (<code>groq</code> for the collector). Seed 2024 throughout.</p>",
+  "description": "<p>Code, data and analysis pipeline for the work <em>Look Both Ways: Measuring and Removing Pair-Specific Position Bias in LLM Judges</em>.</p><p>Pairwise LLM judges are commonly assumed to carry a constant position bias. The manuscript shows that position bias is a property of the judged pair: a swap decomposition splits any judge's expected verdict uniquely into an antisymmetric content preference and a symmetric position effect, and no correction of a fixed judge's single-order output can remove the pair-specific component. SwapBench measures it with exact verdict probabilities in a 2&times;2 length composition; position bias grows with the total length of the pair in 6 of 7 open judges. Look Both Ways removes it without labels: the order-averaged verdict is the unique KL projection of a judge onto position-free judges, and the judge is trained to produce it from one call. On 1,000 held-out pairs the per-pair position effect falls by 50%, 37% and 92% for Llama-3.1-8B, Qwen2.5-7B and Mistral-7B, and one call agrees with MT-Bench expert votes as often as judging both orders.</p><p><strong>Contents</strong></p><ul><li><code>code/</code> &mdash; analyses, the frontier-judge study and all generators.</li><li><code>runpod/</code> &mdash; GPU jobs: exact-probability judge, Look Both Ways training, evaluation, attention analysis and job queues.</li><li><code>data/</code> &mdash; SwapBench stimuli, verdict distributions, MT-Bench expert pairs and GPU outputs.</li><li><code>results/</code> &mdash; every reported number as JSON.</li></ul>",
   "keywords": [
     "LLM-as-a-judge",
     "automatic evaluation",
     "position bias",
     "length bias",
-    "verbosity bias",
-    "bias interaction",
-    "difference-in-differences",
-    "randomization inference",
-    "paired comparison",
+    "swap symmetry",
+    "self-distillation",
+    "KL projection",
+    "benchmark",
     "leaderboard evaluation",
     "RLHF",
     "reproducibility"
@@ -32,5 +33,5 @@
       "resource_type": "software"
     }
   ],
-  "notes": "Accompanies a manuscript prepared for Transactions on Machine Learning Research. An earlier version was a non-archival submission to the NeurIPS 2026 Workshop on the Evaluation of LLMs as Judges (JUDGe); its per-judge results are superseded by the corrected analysis in this release."
+  "notes": "Supersedes version 2.0.0 (code for the manuscript Do LLM-Judge Biases Compose?), which remains in the repository history."
 }
