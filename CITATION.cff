@@ -11,7 +11,7 @@ authors:
     email: mail2joshvarkey@gmail.com
     orcid: "https://orcid.org/0009-0008-7393-6228"
     affiliation: "Mar Baselios College of Engineering and Technology, Thiruvananthapuram"
-repository-code: "https://github.com/jo-sh-varughese/Toward-Interaction-Aware-Bias-Correction-in-LLM-as-a-Judge-Evaluation"
+repository-code: "https://github.com/jo-sh-varughese/look-both-ways-llm-judges"
 # doi: "10.5281/zenodo.XXXXXXX"   # fill in the concept DOI once reserved
 keywords:
   - LLM-as-a-judge

@@ -129,7 +129,7 @@ probabilities and a content-preserving control. Look Both Ways turns the measure
   author = {Varughese, Johan S.},
   year   = {2026},
   note   = {Preprint},
-  url    = {https://github.com/jo-sh-varughese/Toward-Interaction-Aware-Bias-Correction-in-LLM-as-a-Judge-Evaluation}
+  url    = {https://github.com/jo-sh-varughese/look-both-ways-llm-judges}
 }
 ```
 

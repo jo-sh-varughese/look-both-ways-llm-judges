@@ -28,7 +28,7 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/jo-sh-varughese/Toward-Interaction-Aware-Bias-Correction-in-LLM-as-a-Judge-Evaluation",
+      "identifier": "https://github.com/jo-sh-varughese/look-both-ways-llm-judges",
       "relation": "isSupplementTo",
       "resource_type": "software"
     }
